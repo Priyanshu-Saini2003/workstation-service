@@ -1,0 +1,20 @@
+version: '2.3'
+
+services:
+  source-service:
+    image: /workstation-service-web
+    build:
+      context: ../
+      dockerfile: /workstation-service-web/docker/Dockerfile
+    networks:
+      - internal
+    ports:
+      - 9876:9876
+    healthcheck:
+      test: ["CMD", "curl","-I" ,"-XGET", "http://localhost:8080/health"]
+      interval: 60s
+      timeout: 30s
+      retries: 12
+   
+networks:
+  internal:

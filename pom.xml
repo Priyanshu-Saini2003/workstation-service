@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.3.4</version>
+		<relativePath />
+	</parent>
+	<groupId>com.in2it.cats</groupId>
+	<artifactId>workstation-service</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>workstation-service</name>
+	<description>Spring boot project for workstation</description>
+	<packaging>pom</packaging>
+	<url />
+	<licenses>
+		<license />
+	</licenses>
+	<developers>
+		<developer />
+	</developers>
+	<scm>
+		<connection />
+		<developerConnection />
+		<tag />
+		<url />
+	</scm>
+	<properties>
+		<java.version>17</java.version>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+		<spring-cloud.version>2023.0.3</spring-cloud.version>
+		<sonar.exclusions>
+			workstation-service-persistence/**,
+			workstation-service-entity/**,
+			workstation-service-model/**
+		</sonar.exclusions>
+	</properties>
+	<modules>
+		<module>workstation-service-web</module>
+		<module>workstation-service-core</module>
+		<module>workstation-service-persistence</module>
+		<module>workstation-service-entity</module>
+		<module>workstation-service-model</module>
+		<module>workstation-elastic-search-module</module>
+	</modules>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.sonarsource.scanner.maven</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>3.11.0.3922</version>
+			</plugin>
+		</plugins>
+	</build>
+</project>
